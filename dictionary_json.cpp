@@ -2,6 +2,7 @@
 #include "AngelScript/ScriptJson/scriptjson.h"
 #include "add_on/scriptarray/scriptarray.h"
 #include "AngelScript/script_concurrency.h"
+#include "Support/ascii_fold.h"
 #include <iomanip>
 #include <sstream>
 #include <fstream>
@@ -860,7 +861,7 @@ static void asFromJSON_String(JSONTokenRange & stream, JSON_ANY & value, int & t
         bool is_float = false;
         for(; *p != 0; ++p)
         {
-            if(*p == '.' || tolower(*p) == 'e')
+            if(*p == '.' || FoldAsciiChar(*p) == 'e')
             {
                 is_float = true;
             }
